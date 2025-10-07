@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgriHub Test</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>AgriHub Application Test</h1>
+    
+    <h2>Test Results</h2>
+    <div id="results"></div>
+    
+    <button id="testDb">Test Database Connection</button>
+    
+    <script>
+        $(document).ready(function() {
+            $('#testDb').click(function() {
+                $.get('/test-db', function(data) {
+                    $('#results').html('<pre>' + JSON.stringify(data, null, 2) + '</pre>');
+                }).fail(function() {
+                    $('#results').html('<p style="color: red;">Failed to connect to the server</p>');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
